@@ -320,3 +320,17 @@ rpm -q kernel-core; sudo grubby --default-kernel                    # kernels in
 
 - **initramfs de 159 MB** com `hostonly="yes"` (o normal anda pelos 40–70 MB). Suspeita: firmware de GPU (`nvidia-gpu-firmware`, `amd-gpu-firmware`) metido na imagem. Ver com `sudo lsinitrd <img> | sort -k5 -n | tail` antes de mexer em `omit_drivers` ou `install_items`.
 - **kdump**: ~45 MB por kernel no `/boot` e RAM reservada (`crashkernel=`). Num servidor doméstico serve de pouco; desligar (`systemctl disable --now kdump` + tirar o `crashkernel=` com `grubby`) daria folga ao `/boot`. Decisão do Ivan, sem pressa.
+
+## Revisão planeada: `upgrade_type = default` + `apply_updates = no` (aprovada a 2026-12-03, aplicar depois de 05/12)
+
+**Problema observado:** com `upgrade_type = security` o servidor ficou num estado misturado. A 03/12 havia ~250 pacotes pendentes, incluindo `redhat-release` 10.2 → 10.3, mas o kernel, o podman e outros já eram `el10_3`, porque só os pacotes com RHSA entraram. Foi isto que partiu o Podman sem root (podman 6.1.4 entrou como segurança e o containers-common 6.1 ficou para trás; ver [media/docs/01-navidrome.md](../../media/docs/01-navidrome.md)).
+
+**Decisão (Ivan, 2026-12-03):** primeiro `sudo dnf upgrade --refresh` + reinício numa janela de manutenção, com o checklist no `CLAUDE.md`. Depois disso, `upgrade_type = default` com `apply_updates = no` e `download_updates = yes`: o timer descarrega tudo e avisa, e o Ivan aplica de forma consciente (alvo: 1× por semana).
+
+**Alternativas avaliadas:**
+- Manter `security`: rejeitada, porque deixa pares desencontrados de forma recorrente.
+- `default` + aplicação automática: rejeitada, porque meteria versões menores (como a 10.3 inteira) sem supervisão num servidor com a TraderScope 24/7.
+
+**Contrapartida:** as correções de segurança deixam de entrar sozinhas, por isso o aviso tem de ser tratado. Quando aplicar, rever também o `dnf-aviso-mensal.timer` (talvez passe a semanal) e o `dnf-verifica`, porque este último só corre depois de uma instalação.
+
+**Nota de diagnóstico:** `dnf check-update` sem root pede para importar a chave GPG da Tailscale (957F5868). Não é um problema: a chave já está no rpm (`rpm -q gpg-pubkey`) e só o root a pode importar. Para contar pendentes sem root, usar `sudo` ou o Cockpit.
