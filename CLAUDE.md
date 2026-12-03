@@ -259,7 +259,7 @@ ssh -X homeserver xterm
 - **Ideia estacionada (2026-10-19, não é tarefa):** media center ligado à TV. Fica fora do âmbito atual (só o TraderScope) até o Ivan o reabrir. O plano de backups do asus (tarefa 29) já põe os media em `/mnt/dados/media` em formato legível, por `rsync`
 - [x] Navidrome instalado (2026-11-23): Podman sem root + Quadlet, utilizador `navidrome`, `tailscale serve` :4533, espelho da música com `--delete` ([media/docs/01-navidrome.md](media/docs/01-navidrome.md))
 - [x] Navidrome: cortes no telemóvel RESOLVIDOS (2026-11-27): passos HyperOS + Opus 128 só no player do Redmi, validado em Wi-Fi e dados móveis; Symfonium dispensado ([media/docs/01-navidrome.md](media/docs/01-navidrome.md))
-- [ ] Navidrome: reinício do servidor, capas dos 13 álbuns sem capa, alerta ntfy em falha, backup de `/home/navidrome/data`
+- [ ] Navidrome: reinício do servidor, capas dos 13 álbuns sem capa (o alerta ntfy em falha foi ELIMINADO pelo Ivan a 2026-11-28 e o backup de `/home/navidrome/data` ELIMINADO pelo Ivan a 2026-12-03: não se fazem)
 - [x] Navidrome: buffering no Redmi resolvido (bateria da Tailscale/Symfonium sem restrições; confirmado pelo Ivan a 2026-11-24)
 - [ ] Navidrome: Full scan (2290 de 2429 faixas importadas a 2026-11-24, nenhum varrimento desde 23/11 20:42), apagar as 18 playlists fantasma (m3u), investigar a falha do vigilante
 - [ ] Podman sem root partido para todos os utilizadores (podman 6.1.4 + containers-common 5.8, desde 2026-11-20): decidir `rootless_storage_path` em `/etc/containers/storage.conf` ou esperar pela atualização

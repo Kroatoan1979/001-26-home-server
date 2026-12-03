@@ -204,7 +204,7 @@ rsync -a --partial --delete --backup --backup-dir="$sub/Music" \
 - [x] Transcodificação em dados móveis (2026-11-27): Opus 128 definido no **player** do telemóvel (Navidrome → Players), validado em Wi-Fi e em dados (ver troubleshooting, cortes no telemóvel)
 - [ ] Reinício do servidor: o Navidrome arranca sozinho (linger + `WantedBy`)
 - [ ] Os 13 álbuns sem capa (Tool ×7, Iron Maiden ×5, S&M CD 2): ver se o `external` (internet) as resolve
-- [ ] Alerta ntfy se o serviço falhar; backup de `/home/navidrome/data`
+- [x] ~~Alerta ntfy se o serviço falhar; backup de `/home/navidrome/data`~~ — ELIMINADOS pelo Ivan (ntfy a 2026-11-28, backup a 2026-12-03): não se fazem
 
 ---
 
