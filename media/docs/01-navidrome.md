@@ -119,6 +119,7 @@ runroot = "/run/user/1002/containers"
 - **Problema encontrado:** o `dnf-automatic` atualizou o `podman` para a **6.1.4** a 2026-11-20, mas o `containers-common` (que traz `/usr/share/containers/storage.conf`) ficou na **5.8**. Com esta combinação, o Podman sem root tenta usar o armazenamento do root (`/var/lib/containers/storage`) e falha com `mkdir /var/lib/containers/storage/libpod: permission denied`, **para qualquer utilizador** (confirmado também com o `ivan`).
 - `graphroot` = onde ficam as imagens e as camadas dos contentores; `runroot` = estado temporário (em `/run/user/<UID>`, apagado a cada arranque); `driver = "overlay"` = sistema de camadas.
 - Um `storage.conf` por utilizador tem prioridade sobre o do sistema e só afeta esse utilizador.
+- **Resolvido de raiz a 2026-12-03:** o `containers-common` 6.1-2.el10_3 já estava no AppStream, mas o `dnf-automatic` (`upgrade_type = security`) não o instalou porque não vinha marcado como segurança. Depois de `sudo dnf upgrade containers-common containers-common-extra`, o Podman sem root voltou a usar `~/.local/share/containers/storage` para todos. Este `storage.conf` fica por uns dias e sai depois, se nada falhar.
 
 ### 5. Quadlet
 
